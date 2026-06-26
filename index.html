@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fragmentos de un Tiempo Mágico • Para Ti</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Sacramento&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Canvas for floating particles (falling petals/stars) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 1. PANTALLA DE ACCESO (PASSWORD SCREEN) -->
+    <div id="lock-screen" class="active">
+        <div class="lock-card">
+            <div class="lock-envelope-icon">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <h1 class="lock-title">Fragmentos de un Tiempo Mágico</h1>
+            <p class="lock-subtitle">Para entrar, introduce
+                nuestra palabra clave.</p>
+
+            <div class="password-group">
+                <input type="password" id="password-input" placeholder="Introduce la contraseña..." autocomplete="off">
+                <button id="unlock-btn" aria-label="Desbloquear">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+            </div>
+            <div class="password-hint">
+                <p><i class="fa-solid fa-circle-info"></i> Pista: Su nombre comienza con C y termina con caty
+                </p>
+            </div>
+            <div id="error-msg" class="error-msg">Contraseña incorrecta. Inténtalo de nuevo.</div>
+        </div>
+    </div>
+
+    <!-- 2. CONTENIDO DEL ÁLBUM (OCULTO POR DEFECTO) -->
+    <div id="album-content">
+        <!-- Reproductor de música flotante retro -->
+        <div class="music-player-container">
+            <div class="cassette-player" id="cassette-player">
+                <div class="cassette-body">
+                    <div class="tape-wheel left" id="tape-left"></div>
+                    <div class="tape-wheel right" id="tape-right"></div>
+                </div>
+                <div class="player-controls">
+                    <button id="play-pause-btn" class="control-btn" title="Reproducir música">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="song-info">
+                <span class="song-title"></span>
+                <span class="song-status">Pausado - Toca el cassette</span>
+            </div>
+        </div>
+
+        <!-- Botón de Silencio alternativo en móviles -->
+        <button id="mobile-music-toggle" class="mobile-music-btn" aria-label="Toggle Music">
+            <i class="fa-solid fa-music"></i>
+        </button>
+
+        <!-- Cabecera Principal -->
+        <header class="album-header">
+            <h1 class="main-title">Disfruta el recorrido</h1>
+            <p class="header-subtitle">Porque cada momento a tu lado ha dejado una huella imborrable.</p>
+            <div class="scroll-down-indicator">
+                <span>Desliza para recordar</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <!-- Sección 1: Introducción Emotiva -->
+        <section class="intro-section container">
+            <div class="intro-card">
+                <div class="heart-animation">
+                    <i class="fa-solid fa-heart pulse"></i>
+                </div>
+                <h2 class="serif-title">Hola, Caty...</h2>
+                <div class="typewriter-container">
+                    <p id="intro-text" class="handwritten-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Galería de Polaroids Interactivas -->
+        <section class="gallery-section container">
+            <h2 class="section-title">Nuestros Instantes</h2>
+            <p class="section-desc">Fotos que congelaron momentos, abrazos y felicidades</p>
+
+            <div class="polaroid-wrapper">
+                <div class="polaroid-deck" id="polaroid-deck">
+
+                    <!-- Polaroid 1 -->
+                    <div class="polaroid-card" draggable="true" data-index="0">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/31b3e437-099e-4f71-bc5e-4caa8ff79736.JPG" alt="Momento 1">
+                                </div>
+                                <div class="polaroid-caption">Una fecha inolvidable...</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Un día para recordar...</h3>
+                                    <p class="back-text">Recuerdo que estábamos muy nerviosos por entrar a esa
+                                        cafetería,
+                                        pero al ver
+                                        tu sonrisa y tus ojos brillando, todo el nerviosismo se esfumó. En ese momento
+                                        supe que esta cita sería increíble, en ese 14 de febrero.</p>
+                                    <div class="back-date">14 de Febrero del 2026</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 2 -->
+                    <div class="polaroid-card" draggable="true" data-index="1">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_4500.jpg" alt="Momento 2">
+                                </div>
+                                <div class="polaroid-caption">Tu risa, mi lugar favorito</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Tus risas</h3>
+                                    <p class="back-text">No hay sonido en el mundo que me dé más paz que tu risa. En
+                                        esta foto se nota lo felices que somos cuando simplemente nos dejamos llevar por
+                                        el momento.</p>
+                                    <div class="back-date">Un día cualquiera, inolvidable</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 3 -->
+                    <div class="polaroid-card" draggable="true" data-index="2">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_5852.jpg" alt="Momento 3">
+                                </div>
+                                <div class="polaroid-caption">En el Cine</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Ese momento</h3>
+                                    <p class="back-text">Fue la primera vez que fui al cine y que mejor con alguien
+                                        tan especial como tú.</p>
+                                    <div class="back-date">Hace unos hermosos ayeres</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 4 -->
+                    <div class="polaroid-card" draggable="true" data-index="3">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_6887.jpg" alt="Momento 4">
+                                </div>
+                                <div class="polaroid-caption">Nuestras aventuras</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Descubriendonos</h3>
+                                    <p class="back-text">Pasar tiempo juntos es lo que mas me gusta, ya sea ir a comer
+                                        algo rico, dar la vuelta o simplemente pasar el tiempo en casa. Cada momento a
+                                        tu lado es especial.
+                                    </p>
+                                    <div class="back-date">Momentos juntos</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 5 -->
+                    <div class="polaroid-card" draggable="true" data-index="4">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_6890.jpg" alt="Momento 5">
+                                </div>
+                                <div class="polaroid-caption">Besos que curan</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Nostalgia</h3>
+                                    <p class="back-text">Tus abrazos y besos son el único lugar en el que puedo
+                                        desarmarme por
+                                        completo. Es increíble cómo un gesto tan sencillo puede curar los peores días.
+                                    </p>
+                                    <div class="back-date">Guardado en el alma</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 6 -->
+                    <div class="polaroid-card" draggable="true" data-index="5">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_6894.jpg" alt="Momento 6">
+                                </div>
+                                <div class="polaroid-caption">Detalles mágicos</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Pequeños grandes instantes</h3>
+                                    <p class="back-text">A veces los momentos más sencillos son los que más recordamos.
+                                        Ver el cielo, salir a caminar, o simplemente respirar tu aroma.</p>
+                                    <div class="back-date">Tarde de espectacular</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 7 -->
+                    <div class="polaroid-card" draggable="true" data-index="6">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/IMG_7170.jpg" alt="Momento 7">
+                                </div>
+                                <div class="polaroid-caption">Esa química entre los dos</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Tu calor</h3>
+                                    <p class="back-text">La química que tenemos desde el inicio siempre ha sido
+                                        especial.
+                                    </p>
+                                    <div class="back-date">Quimica especial</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 8 -->
+                    <div class="polaroid-card" draggable="true" data-index="7">
+                        <div class="polaroid-inner">
+                            <div class="polaroid-front">
+                                <div class="polaroid-img-container">
+                                    <img src="img/a361e66c-fef1-440e-962d-d4dcd4eb84be.JPG" alt="Momento 8">
+                                </div>
+                                <div class="polaroid-caption">Nuestra promesa implícita</div>
+                            </div>
+                            <div class="polaroid-back">
+                                <div class="polaroid-back-content">
+                                    <h3>Siempre en mí</h3>
+                                    <p class="back-text">Aunque el tiempo pase, lo que
+                                        construimos es único.</p>
+                                    <div class="back-date">Hoy y siempre</div>
+                                    <i class="fa-solid fa-heart back-heart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="deck-controls">
+                <button id="prev-card-btn" class="deck-btn" aria-label="Anterior"><i class="fa-solid fa-arrow-left"></i>
+                    Anterior</button>
+                <button id="flip-card-btn" class="deck-btn" aria-label="Voltear"><i class="fa-solid fa-rotate"></i>
+                    Voltear</button>
+                <button id="next-card-btn" class="deck-btn" aria-label="Siguiente">Siguiente <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="deck-tip">
+                <p><i class="fa-solid fa-hand-pointer"></i> Tip: ¡Haz clic directamente en la Polaroid para ver el
+                    reverso!</p>
+            </div>
+        </section>
+
+        <!-- Sección 3: Línea del Tiempo de Recuerdos -->
+        <section class="timeline-section">
+            <div class="container">
+                <h2 class="section-title text-center">Línea del Tiempo</h2>
+                <p class="section-desc text-center">Un viaje a través de los días que marcaron.</p>
+
+                <div class="timeline">
+                    <!-- Hito 1 -->
+                    <div class="timeline-item left-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">El Primer Día</span>
+                            <h3>La primera vez que te vi en vivo y directo</h3>
+                            <p> Fue único y especial. Ese momento cambió mi vida para siempre
+                                y sentí que estaba en un sueño.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hito 2 -->
+                    <div class="timeline-item right-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">La primera salida juntos</span>
+                            <h3>Un instante mágico</h3>
+                            <p>Nos divertimos tanto y pasó tan rápido el tiempo que no lo quería dejar de pasar, pero
+                                aún así fue un momento mágico.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hito 3 -->
+                    <div class="timeline-item left-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Nuestras Tardes de Risas</span>
+                            <h3>Cosas sencillas, recuerdos eternos</h3>
+                            <p>Desvelarnos haciendo tus tareas, ayudar en tus labores de cruz roja creando scripts,
+                                dormir juntos o
+                                simplemente hablar sentados en el parque. Esos momentos ordinarios que se volvieron
+                                extraordinarios.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hito 4 -->
+                    <div class="timeline-item right-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Superando Tormentas</span>
+                            <h3>Nuestra fortaleza</h3>
+                            <p>No todo ha sido perfecto, pero cada dificultad nos enseñó a apoyarnos el uno en el otro.
+                                Cada momento difícil, cada reto, lo hemos superado juntos y eso nos ha hecho más
+                                fuertes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Carta en Sobre Animada -->
+        <section class="letter-section container">
+            <h2 class="section-title">Una Carta para Ti</h2>
+            <p class="section-desc">A veces, las palabras que más importan son las que se escriben desde el alma. Haz
+                clic en el sobre para abrir la carta.</p>
+
+            <div class="envelope-wrapper" id="envelope-wrapper">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter" id="letter-content">
+                        <div class="letter-inner">
+                            <p class="letter-salutation">Caty,</p>
+                            <p>No sé cómo escribir esto porque disfruté mucho el tiempo contigo; en mi caso siempre
+                                había
+                                sido difícil conectar con alguien, fue cuando te conocí que descubrí lo bonito que es
+                                perder la noción del tiempo.
+                                A tu lado las risas aparecen sin esfuerzo, me emocionaba y emociona hablar contigo, y no
+                                me importaba desvelarme contigo.
+                                Nunca fue fácil, tú lo sabías, y creo que los dos sabíamos cómo terminaría esto, solo
+                                era
+                                cuestión de cuándo.
+                            </p>
+
+                            <p>Lamento que el amor que pude darte no haya sido el que necesitabas u ocuparas, pero jamás
+                                fue una mentira. Fue sincero. También a pesar de las adversidades que has pasado y
+                                momentos tristes, siempre hemos salido adelante.
+                                No me arrepiento de lo que vivimos. Aunque supiera desde el principio que todo tendría
+                                un final, volvería a elegirte; siempre tendrás todo mi
+                                cariño y apoyo incondicional.</p>
+                            <p>No pretendo borrar el pasado o los errores, sino recordarte que el amor que nos une sigue
+                                estando aquí, porque somos dos seres que se encontraron para aprender y crecer juntos.
+                            </p>
+                            <p class="letter-signature">Att,</p>
+                            <div class="letter-signature-line">Iván</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de respuesta dinámica -->
+            <div id="response-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div id="modal-body-content">
+                        <!-- Se llena dinámicamente con JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="album-footer">
+            <p class="footer-note">¿Recuerdas cuando sonreíamos así? Hay vivirlo de nuevo</p>
+        </footer>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
